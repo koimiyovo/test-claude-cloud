@@ -41,5 +41,8 @@ fun Application.stockModule(
             call.respond(HttpStatusCode.BadRequest, ErrorResponse("Requête invalide"))
         }
     }
-    routing { stockRoutes(register, receive, ship, query) }
+    routing {
+        documentationRoutes()
+        stockRoutes(register, receive, ship, query)
+    }
 }
