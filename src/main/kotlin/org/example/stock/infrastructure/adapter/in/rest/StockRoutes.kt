@@ -25,7 +25,7 @@ fun Route.stockRoutes(
     ship: ShipStockUseCase,
     query: QueryStockUseCase,
 ) {
-    route("/products") {
+    route("/api/v1/products") {
         post {
             val body = call.receive<RegisterProductRequest>()
             val product = register.register(Sku(body.sku), body.name)

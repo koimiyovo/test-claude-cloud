@@ -39,27 +39,27 @@ class StockRoutesTest {
 
     @Test
     fun `cycle complet creation reception expedition`() = withApp {
-        assertEquals(HttpStatusCode.Created, postJson("/products", """{"sku":"A1","name":"Vis"}""").status)
-        postJson("/products/A1/receive", """{"quantity":10}""")
-        val shipped = postJson("/products/A1/ship", """{"quantity":4}""")
+        assertEquals(HttpStatusCode.Created, postJson("/api/v1/products", """{"sku":"A1","name":"Vis"}""").status)
+        postJson("/api/v1/products/A1/receive", """{"quantity":10}""")
+        val shipped = postJson("/api/v1/products/A1/ship", """{"quantity":4}""")
         assertEquals(HttpStatusCode.OK, shipped.status)
         assertEquals("""{"sku":"A1","name":"Vis","quantity":6}""", shipped.bodyAsText())
-        assertEquals("""{"sku":"A1","name":"Vis","quantity":6}""", client.get("/products/A1").bodyAsText())
+        assertEquals("""{"sku":"A1","name":"Vis","quantity":6}""", client.get("/api/v1/products/A1").bodyAsText())
     }
 
     @Test
     fun `erreurs metier traduites en codes HTTP`() = withApp {
-        assertEquals(HttpStatusCode.NotFound, client.get("/products/ZZ").status)
-        postJson("/products", """{"sku":"A1","name":"Vis"}""")
-        assertEquals(HttpStatusCode.Conflict, postJson("/products", """{"sku":"A1","name":"Vis"}""").status)
-        assertEquals(HttpStatusCode.Conflict, postJson("/products/A1/ship", """{"quantity":1}""").status)
+        assertEquals(HttpStatusCode.NotFound, client.get("/api/v1/products/ZZ").status)
+        postJson("/api/v1/products", """{"sku":"A1","name":"Vis"}""")
+        assertEquals(HttpStatusCode.Conflict, postJson("/api/v1/products", """{"sku":"A1","name":"Vis"}""").status)
+        assertEquals(HttpStatusCode.Conflict, postJson("/api/v1/products/A1/ship", """{"quantity":1}""").status)
     }
 
     @Test
     fun `entrees invalides donnent 400`() = withApp {
-        assertEquals(HttpStatusCode.BadRequest, postJson("/products", """{"sku":"","name":"Vis"}""").status)
-        assertEquals(HttpStatusCode.BadRequest, postJson("/products", "pas du json").status)
-        postJson("/products", """{"sku":"A1","name":"Vis"}""")
-        assertEquals(HttpStatusCode.BadRequest, postJson("/products/A1/receive", """{"quantity":-5}""").status)
+        assertEquals(HttpStatusCode.BadRequest, postJson("/api/v1/products", """{"sku":"","name":"Vis"}""").status)
+        assertEquals(HttpStatusCode.BadRequest, postJson("/api/v1/products", "pas du json").status)
+        postJson("/api/v1/products", """{"sku":"A1","name":"Vis"}""")
+        assertEquals(HttpStatusCode.BadRequest, postJson("/api/v1/products/A1/receive", """{"quantity":-5}""").status)
     }
 }
