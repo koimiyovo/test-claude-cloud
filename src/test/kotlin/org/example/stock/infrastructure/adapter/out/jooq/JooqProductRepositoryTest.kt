@@ -15,10 +15,10 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 /**
- * Test d'intégration contre un vrai PostgreSQL lancé par Testcontainers (Docker requis).
- * Ignoré automatiquement si Docker n'est pas disponible. La table `products` est vidée avant chaque test.
+ * Test d'intégration contre un vrai PostgreSQL lancé par Testcontainers.
+ * Docker est requis : sans lui, le test échoue. La table `products` est vidée avant chaque test.
  */
-@Testcontainers(disabledWithoutDocker = true)
+@Testcontainers
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class JooqProductRepositoryTest {
     companion object {
