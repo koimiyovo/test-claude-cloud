@@ -31,6 +31,11 @@ class DocumentationRoutesTest {
 
         val spec = client.get("/swagger/documentation.yaml")
         assertEquals(HttpStatusCode.OK, spec.status)
-        assertTrue(spec.bodyAsText().contains("/api/v1/products"))
+        val body = spec.bodyAsText()
+        assertTrue(body.contains("/api/v1/products/{sku}/ship"))
+        // Les schémas sont déduits des DTO : chaque champ doit apparaître dans la spec.
+        listOf("sku", "name", "quantity", "error").forEach { field ->
+            assertTrue(body.contains("\"$field\""), "champ '$field' absent de la spec")
+        }
     }
 }
