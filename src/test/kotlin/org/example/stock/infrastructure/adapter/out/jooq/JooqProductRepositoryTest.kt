@@ -4,39 +4,46 @@ import org.example.stock.domain.model.Product
 import org.example.stock.domain.model.Quantity
 import org.example.stock.domain.model.Sku
 import org.junit.jupiter.api.AfterAll
-import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.TestInstance
+import org.testcontainers.junit.jupiter.Container
+import org.testcontainers.junit.jupiter.Testcontainers
+import org.testcontainers.postgresql.PostgreSQLContainer
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
 /**
- * Test d'intégration contre un vrai PostgreSQL. Ignoré si `TEST_DB_URL` n'est pas défini
- * (variables : TEST_DB_URL, TEST_DB_USER, TEST_DB_PASSWORD). La table `products` est vidée avant chaque test.
+ * Test d'intégration contre un vrai PostgreSQL lancé par Testcontainers (Docker requis).
+ * Ignoré automatiquement si Docker n'est pas disponible. La table `products` est vidée avant chaque test.
  */
+@Testcontainers(disabledWithoutDocker = true)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class JooqProductRepositoryTest {
-    private var database: PostgresDatabase? = null
+    companion object {
+        @Container
+        @JvmStatic
+        val postgres = PostgreSQLContainer("postgres:16-alpine")
+    }
+
+    private lateinit var database: PostgresDatabase
     private lateinit var repository: JooqProductRepository
 
     @BeforeAll
     fun connect() {
-        val url = System.getenv("TEST_DB_URL")
-        assumeTrue(url != null, "TEST_DB_URL non défini : test PostgreSQL ignoré")
-        database = PostgresDatabase(url, System.getenv("TEST_DB_USER").orEmpty(), System.getenv("TEST_DB_PASSWORD").orEmpty())
-        repository = JooqProductRepository(database!!.dsl)
+        database = PostgresDatabase(postgres.jdbcUrl, postgres.username, postgres.password)
+        repository = JooqProductRepository(database.dsl)
     }
 
     @AfterAll
     fun disconnect() {
-        database?.close()
+        database.close()
     }
 
     @BeforeEach
     fun clean() {
-        database!!.dsl.execute("TRUNCATE products")
+        database.dsl.execute("TRUNCATE products")
     }
 
     @Test

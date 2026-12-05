@@ -20,6 +20,7 @@
         <postgresql.version>42.7.15</postgresql.version>
         <flyway.version>13.13.0</flyway.version>
         <hikari.version>7.1.0</hikari.version>
+        <testcontainers.version>2.0.5</testcontainers.version>
     </properties>
 
     <repositories>
@@ -226,6 +227,18 @@
             <groupId>org.flywaydb</groupId>
             <artifactId>flyway-database-postgresql</artifactId>
             <version>${flyway.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-postgresql</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers-junit-jupiter</artifactId>
+            <version>${testcontainers.version}</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.ktor</groupId>
