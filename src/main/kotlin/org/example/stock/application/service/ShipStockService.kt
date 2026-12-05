@@ -13,6 +13,6 @@ class ShipStockService(
 
     override fun ship(sku: Sku, amount: Quantity): Product {
         val product = products.findBySku(sku) ?: throw ProductNotFound(sku)
-        return products.save(product.ship(amount))
+        return products.update(product.ship(amount))
     }
 }

@@ -15,6 +15,7 @@ import org.example.stock.application.port.`in`.RegisterProductUseCase
 import org.example.stock.application.port.`in`.ShipStockUseCase
 import org.example.stock.infrastructure.adapter.`in`.rest.dto.ErrorResponse
 import org.example.stock.domain.exception.DomainException
+import org.example.stock.domain.exception.ConcurrentModification
 import org.example.stock.domain.exception.InsufficientStock
 import org.example.stock.domain.exception.ProductAlreadyExists
 import org.example.stock.domain.exception.ProductNotFound
@@ -30,7 +31,7 @@ fun Application.stockModule(
         exception<DomainException> { call, cause ->
             val status = when (cause) {
                 is ProductNotFound -> HttpStatusCode.NotFound
-                is ProductAlreadyExists, is InsufficientStock -> HttpStatusCode.Conflict
+                is ProductAlreadyExists, is InsufficientStock, is ConcurrentModification -> HttpStatusCode.Conflict
             }
             call.respond(status, ErrorResponse(cause.message.orEmpty()))
         }

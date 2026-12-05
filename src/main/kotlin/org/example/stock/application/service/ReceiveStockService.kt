@@ -13,6 +13,6 @@ class ReceiveStockService(
 
     override fun receive(sku: Sku, amount: Quantity): Product {
         val product = products.findBySku(sku) ?: throw ProductNotFound(sku)
-        return products.save(product.receive(amount))
+        return products.update(product.receive(amount))
     }
 }

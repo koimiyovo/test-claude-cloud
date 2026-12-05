@@ -100,6 +100,7 @@ fun Route.stockRoutes(
                 }
                 errorResponse(HttpStatusCode.BadRequest, "Requête invalide (JSON mal formé, quantité négative)")
                 errorResponse(HttpStatusCode.NotFound, "Produit introuvable")
+                errorResponse(HttpStatusCode.Conflict, "Modification concurrente du produit, réessayer")
             }
         }
 
@@ -121,7 +122,7 @@ fun Route.stockRoutes(
                 }
                 errorResponse(HttpStatusCode.BadRequest, "Requête invalide (JSON mal formé, quantité négative)")
                 errorResponse(HttpStatusCode.NotFound, "Produit introuvable")
-                errorResponse(HttpStatusCode.Conflict, "Stock insuffisant")
+                errorResponse(HttpStatusCode.Conflict, "Stock insuffisant ou modification concurrente du produit")
             }
         }
     }
